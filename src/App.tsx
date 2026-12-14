@@ -12,6 +12,7 @@ import { DatabaseSettingsModal } from './components/DatabaseSettingsModal';
 import { UserAuthModal } from './components/UserAuthModal';
 import { ContributorDashboard } from './components/ContributorDashboard';
 import { NotificationsModal } from './components/NotificationsModal';
+import { ProjectsPage } from './components/ProjectsPage';
 
 import { Publication, DatabaseConfig, UserAccount, UserNotification } from './types';
 import { storageService } from './services/storageService';
@@ -19,7 +20,12 @@ import { firebaseService } from './services/firebaseService';
 
 export function App() {
   const [allPublications, setAllPublications] = useState<Publication[]>([]);
-  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [activePage, setActivePage] = useState<'home' | 'projects'>(() => {
+    return window.location.hash.toLowerCase() === '#projects' ? 'projects' : 'home';
+  });
+  const [activeSection, setActiveSection] = useState<string>(() => {
+    return window.location.hash.toLowerCase() === '#projects' ? 'projects' : 'hero';
+  });
   
   // Contributor / User State
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(() => storageService.getCurrentUser());
@@ -85,10 +91,17 @@ export function App() {
       }
     };
 
-    // 2. Hidden URL route/hash: #admin opens Admin Portal
+    // 2. Hidden URL route/hash: #admin opens Admin Portal; #projects opens Projects Page
     const handleHashChange = () => {
-      if (window.location.hash.toLowerCase() === '#admin') {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#admin') {
         setIsAdminPortalOpen(true);
+      } else if (hash === '#projects') {
+        setActivePage('projects');
+        setActiveSection('projects');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setActivePage('home');
       }
     };
 
@@ -236,6 +249,38 @@ export function App() {
     }
   };
 
+  const handleNavigate = (target: string) => {
+    if (target === 'projects') {
+      setActivePage('projects');
+      setActiveSection('projects');
+      if (window.location.hash.toLowerCase() !== '#projects') {
+        window.history.pushState(null, '', '#projects');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const wasOnProjects = activePage === 'projects';
+    setActivePage('home');
+    setActiveSection(target);
+    if (window.location.hash.toLowerCase() === '#projects') {
+      window.history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+
+    if (wasOnProjects) {
+      setTimeout(() => {
+        if (target === 'hero') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const el = document.getElementById(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+    } else {
+      scrollToSection(target);
+    }
+  };
+
   const handleCloseAdminPortal = () => {
     setIsAdminPortalOpen(false);
     if (window.location.hash.toLowerCase() === '#admin') {
@@ -252,6 +297,7 @@ export function App() {
         onOpenSubmitModal={handleOpenSubmitModal}
         activeSection={activeSection}
         setActiveSection={setActiveSection}
+        onNavigate={handleNavigate}
         currentUser={currentUser}
         onOpenAuthModal={() => { setAuthModalNotice(''); setIsAuthModalOpen(true); }}
         onOpenDashboard={() => setIsDashboardOpen(true)}
@@ -261,25 +307,35 @@ export function App() {
 
       {/* Main Content Sections */}
       <main className="flex-grow">
-        <Hero
-          onOpenSubmitModal={handleOpenSubmitModal}
-          onExplorePublications={() => scrollToSection('publications')}
-          onExploreAbout={() => scrollToSection('about')}
-        />
+        {activePage === 'projects' ? (
+          <ProjectsPage
+            onBackHome={() => handleNavigate('hero')}
+            onExplorePublications={() => handleNavigate('publications')}
+            onOpenSubmitModal={handleOpenSubmitModal}
+          />
+        ) : (
+          <>
+            <Hero
+              onOpenSubmitModal={handleOpenSubmitModal}
+              onExplorePublications={() => scrollToSection('publications')}
+              onExploreAbout={() => scrollToSection('about')}
+            />
 
-        {/* About Sthree Shakthi Section */}
-        <AboutSection />
+            {/* About Sthree Shakthi Section */}
+            <AboutSection />
 
-        {/* 4 Core Pathways */}
-        <TransformationsSection />
+            {/* 4 Core Pathways */}
+            <TransformationsSection />
 
-        {/* Community Publications & Blogs Feed */}
-        <PublicationsFeed
-          publications={approvedPublications}
-          onOpenViewer={handleOpenViewer}
-          onOpenSubmitModal={handleOpenSubmitModal}
-          onLike={handleLike}
-        />
+            {/* Community Publications & Blogs Feed */}
+            <PublicationsFeed
+              publications={approvedPublications}
+              onOpenViewer={handleOpenViewer}
+              onOpenSubmitModal={handleOpenSubmitModal}
+              onLike={handleLike}
+            />
+          </>
+        )}
       </main>
 
       {/* Footer */}
@@ -287,6 +343,7 @@ export function App() {
         onOpenSubmitModal={handleOpenSubmitModal}
         onOpenAdminPortal={() => setIsAdminPortalOpen(true)}
         setActiveSection={setActiveSection}
+        onNavigate={handleNavigate}
       />
 
       {/* Interactive Reader Modal */}
