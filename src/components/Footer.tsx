@@ -10,15 +10,21 @@ interface FooterProps {
   onOpenSubmitModal: () => void;
   onOpenAdminPortal: () => void;
   setActiveSection: (sec: string) => void;
+  onNavigate?: (sec: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenSubmitModal,
   onOpenAdminPortal,
   setActiveSection,
+  onNavigate,
 }) => {
   const scrollToSection = (id: string) => {
     setActiveSection(id);
+    if (onNavigate) {
+      onNavigate(id);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -83,6 +89,11 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button onClick={() => scrollToSection('transformations')} className="hover:text-white transition-colors">
                   Empowerment Pathways
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollToSection('projects')} className="hover:text-white transition-colors">
+                  Projects (Phase 01 &amp; 02)
                 </button>
               </li>
             </ul>

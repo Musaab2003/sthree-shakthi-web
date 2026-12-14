@@ -14,6 +14,7 @@ interface NavbarProps {
   onOpenSubmitModal: () => void;
   activeSection: string;
   setActiveSection: (section: string) => void;
+  onNavigate?: (section: string) => void;
   currentUser?: UserAccount | null;
   onOpenAuthModal: () => void;
   onOpenDashboard: () => void;
@@ -25,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSubmitModal,
   activeSection,
   setActiveSection,
+  onNavigate,
   currentUser,
   onOpenAuthModal,
   onOpenDashboard,
@@ -37,12 +39,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About Project' },
     { id: 'transformations', label: 'Empowerment' },
+    { id: 'projects', label: 'Projects' },
     { id: 'publications', label: 'Publications' },
   ];
 
   const handleNavClick = (id: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(id);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
