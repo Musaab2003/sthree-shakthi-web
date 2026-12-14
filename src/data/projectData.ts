@@ -166,3 +166,60 @@ export const PARTICIPATING_CLUBS: ClubContact[] = [
     logoBadge: "MSU"
   }
 ];
+
+export interface ProjectPhase {
+  id: string;
+  phaseNumber: string;
+  title: string;
+  subtitle: string;
+  status: string;
+  image: string;
+  imageAlt: string;
+  leadParagraph: string;
+  paragraphs: string[];
+  highlights: string[];
+}
+
+export const PROJECT_PHASES: ProjectPhase[] = [
+  {
+    id: 'phase-1',
+    phaseNumber: 'Phase 01',
+    title: 'ස්ත්‍රී Shakthi — Phase 01',
+    subtitle: 'Find Your Voice. Build Your Future.',
+    status: 'Successfully Concluded',
+    image: '/phase-01.jpg',
+    imageAlt: 'Sthree Shakthi Phase 01 - Successfully Concluded Poster',
+    leadParagraph:
+      'A successful first step towards empowering voices, inspiring confidence, and building brighter futures. 💗✨',
+    paragraphs: [
+      'ස්ත්‍රී Shakthi Phase 01 was successfully completed, marking another meaningful step towards creating a space where women can discover their potential, embrace their strengths, and shape their own futures.',
+      'Here’s to empowering more voices and creating lasting change, together. 🌸'
+    ],
+    highlights: [
+      'Empowering Voices & Confidence',
+      'Discovering Individual Potential',
+      'Cluster 05 Collaborative Launch'
+    ]
+  },
+  {
+    id: 'phase-2',
+    phaseNumber: 'Phase 02',
+    title: 'Sthree Shakthi — Phase 02',
+    subtitle: 'Cluster 05 • Together Sri Lanka',
+    status: 'Successfully Concluded',
+    image: '/phase-02.jpg',
+    imageAlt: 'Sthree Shakthi Phase 02 - Successfully Concluded Poster',
+    leadParagraph:
+      'A meaningful initiative, a shared purpose, and another milestone achieved! 💗',
+    paragraphs: [
+      'Sthree Shakthi Phase 02 – Cluster 05 has been successfully concluded, marking another step towards empowering voices, inspiring growth, and creating opportunities for a better tomorrow.',
+      'A heartfelt appreciation to all the Rotaract Clubs involved, the participants, and everyone who contributed their time and effort towards making this initiative a success.',
+      'Together, we continue to build voices, shape futures, and create lasting impact. ✨'
+    ],
+    highlights: [
+      'Shared Purpose & Milestone',
+      'Inspiring Growth & Opportunities',
+      '10 Rotaract Clubs United'
+    ]
+  }
+];
