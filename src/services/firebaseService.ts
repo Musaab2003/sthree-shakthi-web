@@ -120,7 +120,7 @@ export const firebaseService = {
         return await getDownloadURL(snapshot.ref);
       })();
 
-      const timeoutTask = new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500));
+      const timeoutTask = new Promise<null>((resolve) => setTimeout(() => resolve(null), 30000));
       return await Promise.race([uploadTask, timeoutTask]);
     } catch (e) {
       console.warn('Firebase Storage upload notice:', e);
@@ -177,7 +177,6 @@ export const firebaseService = {
               fileName: data.fileName || undefined,
               fileSize: data.fileSize || undefined,
               fileData: data.fileData || undefined,
-              chunkCount: Number(data.chunkCount) || undefined,
               coverImage: data.coverImage || '/campaign-poster.jpg',
               tags: Array.isArray(data.tags) ? data.tags : [],
               status: (data.status || 'pending') as PublicationStatus,
@@ -227,7 +226,6 @@ export const firebaseService = {
             fileName: data.fileName || undefined,
             fileSize: data.fileSize || undefined,
             fileData: data.fileData || undefined,
-            chunkCount: Number(data.chunkCount) || undefined,
             coverImage: data.coverImage || '/campaign-poster.jpg',
             tags: Array.isArray(data.tags) ? data.tags : [],
             status: (data.status || 'pending') as PublicationStatus,
@@ -267,8 +265,7 @@ export const firebaseService = {
         embedUrl: pub.embedUrl || null,
         fileName: pub.fileName || null,
         fileSize: pub.fileSize || null,
-        fileData: (pub.fileData && pub.fileData.length < 500000) ? pub.fileData : null,
-        chunkCount: pub.chunkCount || null,
+        fileData: (pub.fileData && pub.fileData.length < 700000) ? pub.fileData : null,
         coverImage: pub.coverImage || '/campaign-poster.jpg',
         tags: pub.tags || [],
         status: pub.status || 'pending',
@@ -354,53 +351,9 @@ export const firebaseService = {
     try {
       const docRef = doc(db, 'publications', id);
       await deleteDoc(docRef);
-      // Clean up chunk documents in parallel from both publication_files and publications
-      const chunkDeletions = [];
-      for (let i = 0; i < 30; i++) {
-        const chunkId = `chunk-${id}-${String(i).padStart(4, '0')}`;
-        chunkDeletions.push(deleteDoc(doc(db, 'publication_files', chunkId)).catch(() => {}));
-        chunkDeletions.push(deleteDoc(doc(db, 'publications', chunkId)).catch(() => {}));
-      }
-      await Promise.all(chunkDeletions);
       return true;
     } catch (err) {
       console.error('Firebase deletePublication error:', err);
-      return false;
-    }
-  },
-
-  async savePublicationFileToFirestore(pubId: string, fileData: string): Promise<boolean> {
-    const db = this.getDb();
-    if (!db || !fileData) return false;
-    try {
-      const CHUNK_SIZE = 450 * 1024; // 450 KB per chunk (guaranteed under Firestore 1MB document limit)
-      const totalChunks = Math.ceil(fileData.length / CHUNK_SIZE);
-      
-      const batchPromises = [];
-      for (let i = 0; i < totalChunks; i++) {
-        const chunkStr = fileData.substring(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-        const chunkId = `chunk-${pubId}-${String(i).padStart(4, '0')}`;
-        
-        // Save in dedicated publication_files collection so root publications collection remains clean
-        const chunkDocData = {
-          pubId: pubId,
-          chunkIndex: i,
-          totalChunks: totalChunks,
-          fileData: chunkStr,
-          createdAt: new Date().toISOString()
-        };
-
-        batchPromises.push(setDoc(doc(db, 'publication_files', chunkId), chunkDocData));
-      }
-
-      // Also record chunkCount on main document
-      batchPromises.push(updateDoc(doc(db, 'publications', pubId), { chunkCount: totalChunks }).catch(() => {}));
-
-      const saveTask = Promise.all(batchPromises).then(() => true);
-      const timeoutTask = new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 12000));
-      return await Promise.race([saveTask, timeoutTask]);
-    } catch (e) {
-      console.warn('Firestore chunk save notice:', e);
       return false;
     }
   },
@@ -409,7 +362,6 @@ export const firebaseService = {
     const db = this.getDb();
     if (!db || !id) return null;
     try {
-      // 1. Fetch main doc
       const docRef = doc(db, 'publications', id);
       const snap = await getDoc(docRef);
       if (snap.exists()) {
@@ -417,51 +369,7 @@ export const firebaseService = {
         if (data?.fileData && data.fileData.length > 50) {
           return data.fileData;
         }
-
-        const count = Number(data?.chunkCount) || 0;
-        if (count > 0) {
-          // Parallel fetch all known chunks from publication_files
-          const chunkPromises = [];
-          for (let i = 0; i < count; i++) {
-            const chunkId = `chunk-${id}-${String(i).padStart(4, '0')}`;
-            chunkPromises.push(getDoc(doc(db, 'publication_files', chunkId)));
-          }
-          const chunkSnaps = await Promise.all(chunkPromises);
-          let combined = '';
-          for (const cs of chunkSnaps) {
-            if (cs.exists()) {
-              combined += cs.data()?.fileData || '';
-            }
-          }
-          if (combined.length > 50) {
-            return combined;
-          }
-        }
       }
-
-      // 2. Fallback: Fast parallel batch fetch from publication_files or legacy publications
-      const batchPromises = [];
-      for (let i = 0; i < 12; i++) {
-        const chunkId = `chunk-${id}-${String(i).padStart(4, '0')}`;
-        batchPromises.push(
-          getDoc(doc(db, 'publication_files', chunkId)).then(async (s) => {
-            if (s.exists()) return s;
-            return getDoc(doc(db, 'publications', chunkId));
-          })
-        );
-      }
-      const chunkSnaps = await Promise.all(batchPromises);
-      let combined = '';
-      for (const cs of chunkSnaps) {
-        if (cs.exists()) {
-          combined += cs.data()?.fileData || '';
-        }
-      }
-
-      if (combined && combined.length > 50) {
-        return combined;
-      }
-
       return null;
     } catch (e) {
       console.warn('Firestore getPublicationFileData notice:', e);
@@ -755,10 +663,6 @@ export const firebaseService = {
         }
       }
       
-      for (let i = 0; i < 30; i++) {
-        deletions.push(deleteDoc(doc(db, 'publications', `chunk-sample-${i}`)).catch(() => {}));
-      }
-
       await Promise.all(deletions);
       return { deletedCount: count, message: `Successfully removed ${count} sample records from Firebase Cloud.` };
     } catch (e: any) {

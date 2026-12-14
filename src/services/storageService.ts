@@ -207,13 +207,19 @@ export const storageService = {
     const cloudSyncTask = async () => {
       let finalEmbedUrl = pub.embedUrl;
       
-      // Upload raw file in background if present
+      // Upload raw file to Firebase Storage if present
       if (rawFile && pub.fileName) {
         try {
           const storageUrl = await firebaseService.uploadPublicationFile(rawFile, pubId, pub.fileName);
           if (storageUrl) {
             finalEmbedUrl = storageUrl;
             newPub.embedUrl = storageUrl;
+            const latest = this.getAllPublications();
+            const idx = latest.findIndex(p => p.id === pubId);
+            if (idx !== -1) {
+              latest[idx].embedUrl = storageUrl;
+              safeSavePublications(latest);
+            }
           }
         } catch (e) {
           console.warn('Storage upload fallback:', e);
@@ -228,15 +234,6 @@ export const storageService = {
         });
       } catch (err) {
         console.warn('Firebase metadata upload notice:', err);
-      }
-
-      // Concurrently persist file chunks to Firestore in background
-      if (pub.fileData) {
-        try {
-          await firebaseService.savePublicationFileToFirestore(pubId, pub.fileData);
-        } catch (e) {
-          console.warn('Firestore file chunk upload notice:', e);
-        }
       }
     };
 
@@ -265,7 +262,7 @@ export const storageService = {
       fileDataMemoryCache.set(id, fromIdb);
       return fromIdb;
     }
-    // Fetch from Firebase Cloud chunked storage
+    // Fetch from Firebase Cloud Firestore
     const fromCloud = await firebaseService.getPublicationFileData(id);
     if (fromCloud) {
       fileDataMemoryCache.set(id, fromCloud);
