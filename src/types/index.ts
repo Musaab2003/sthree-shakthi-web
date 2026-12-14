@@ -24,7 +24,6 @@ export interface Publication {
   fileName?: string;
   fileSize?: string;
   fileData?: string;
-  chunkCount?: number;
   coverImage: string;
   tags: string[];
   status: PublicationStatus;
