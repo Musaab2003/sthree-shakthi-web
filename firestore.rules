@@ -12,12 +12,7 @@ service cloud.firestore {
       allow delete: if true;
     }
 
-    // 2. Publication Files / Chunks Collection
-    match /publication_files/{chunkId} {
-      allow read, write: if true;
-    }
-
-    // 3. Registered Contributor Users Collection
+    // 2. Registered Contributor Users Collection
     match /users/{userId} {
       allow read: if true;
       allow create, update: if request.resource.data.email is string;
