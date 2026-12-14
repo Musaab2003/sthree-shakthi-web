@@ -61,28 +61,28 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* 3 Stat Cards (Exact match to reference design) */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2">
               
               {/* Card 1: Active Rose Card */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-[#D95F7F] text-white shadow-lg shadow-[#D95F7F]/20 text-center space-y-1">
-                <div className="font-serif text-2xl sm:text-4xl font-bold">10</div>
-                <div className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold opacity-90">
+              <div className="p-3 sm:p-6 rounded-2xl bg-[#D95F7F] text-white shadow-lg shadow-[#D95F7F]/20 text-center space-y-1">
+                <div className="font-serif text-xl sm:text-4xl font-bold">10</div>
+                <div className="text-[10px] sm:text-xs uppercase tracking-wider font-semibold opacity-90 leading-tight">
                   Clubs United
                 </div>
               </div>
 
               {/* Card 2: Soft Cream Card */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-[#FAF2EB] border border-[#F4E5DA] text-[#3E1028] shadow-xs text-center space-y-1">
-                <div className="font-serif text-2xl sm:text-4xl font-bold text-[#D95F7F]">100%</div>
-                <div className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-[#5C1D3B]/80">
+              <div className="p-3 sm:p-6 rounded-2xl bg-[#FAF2EB] border border-[#F4E5DA] text-[#3E1028] shadow-sm text-center space-y-1">
+                <div className="font-serif text-xl sm:text-4xl font-bold text-[#D95F7F]">100%</div>
+                <div className="text-[10px] sm:text-xs uppercase tracking-wider font-semibold text-[#5C1D3B]/80 leading-tight">
                   Free Platform
                 </div>
               </div>
 
               {/* Card 3: Soft Blush Card */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-[#FDF4F6] border border-[#F8CAD5] text-[#3E1028] shadow-xs text-center space-y-1">
-                <div className="font-serif text-2xl sm:text-4xl font-bold text-[#3E1028]">04</div>
-                <div className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-[#5C1D3B]/80">
+              <div className="p-3 sm:p-6 rounded-2xl bg-[#FDF4F6] border border-[#F8CAD5] text-[#3E1028] shadow-sm text-center space-y-1">
+                <div className="font-serif text-xl sm:text-4xl font-bold text-[#3E1028]">04</div>
+                <div className="text-[10px] sm:text-xs uppercase tracking-wider font-semibold text-[#5C1D3B]/80 leading-tight">
                   Core Values
                 </div>
               </div>

@@ -40,8 +40,10 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Col 1 & 2: Branding */}
           <div className="lg:col-span-2 space-y-4 text-left">
-            <div className="flex items-center gap-2">
-              <span className="text-xl text-[#D95F7F]">✦</span>
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-white/95 p-1 flex items-center justify-center shrink-0 shadow-sm">
+                <img src="/logo.png" alt="Sthree Shakthi Logo" className="w-full h-full object-contain" />
+              </div>
               <span className="font-serif text-2xl font-bold text-white italic">
                 Sthree <span className="text-[#D95F7F] not-italic font-normal">Shakthi</span>
               </span>
@@ -54,17 +56,20 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 onClick={onOpenSubmitModal}
-                className="px-5 py-2.5 rounded-full bg-[#D95F7F] hover:bg-[#BE4465] text-xs font-bold text-white shadow-md transition-all"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#D95F7F] hover:bg-[#BE4465] text-xs font-bold text-white shadow-md transition-all text-center"
               >
                 + Submit Blog / Document
               </button>
 
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-2xl bg-white/10 p-1 flex items-center justify-center border border-white/15 backdrop-blur-xs" title="Together Sri Lanka">
+              <div className="flex items-center gap-2.5">
+                <div className="h-10 w-10 shrink-0 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center border border-white/20 shadow-sm" title="Sthree Shakthi">
+                  <img src="/logo.png" alt="Sthree Shakthi" className="w-full h-full object-contain" />
+                </div>
+                <div className="h-10 w-10 shrink-0 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center border border-white/20 shadow-sm" title="Together Sri Lanka">
                   <img src="/together-sl-logo.png" alt="Together Sri Lanka" className="w-full h-full object-contain" />
                 </div>
-                <div className="h-8 rounded-2xl bg-white/10 px-3 py-1 flex items-center justify-center border border-white/15 backdrop-blur-xs" title="Rotaract District 3220">
-                  <img src="/rotaract-logo.png" alt="Rotaract Logo" className="h-full w-auto object-contain" />
+                <div className="h-10 shrink-0 rounded-2xl bg-white/95 px-3 py-1.5 flex items-center justify-center border border-white/20 shadow-sm" title="Rotaract District 3220">
+                  <img src="/rotaract-logo.png" alt="Rotaract Logo" className="h-5 w-auto object-contain" />
                 </div>
               </div>
             </div>

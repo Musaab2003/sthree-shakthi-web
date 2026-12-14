@@ -194,7 +194,7 @@ export const PublicationsFeed: React.FC<PublicationsFeedProps> = ({
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
               <input
                 type="text"
-                placeholder="Search publications by title, author, or keyword..."
+                placeholder="Search title, author, or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#FAF2EB]/50 border border-[#F4E5DA] text-xs sm:text-sm text-[#3E1028] focus:outline-none focus:ring-2 focus:ring-[#D95F7F]/30"

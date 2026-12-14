@@ -15,10 +15,10 @@ export const Hero: React.FC<HeroProps> = ({
   onExplorePublications,
 }) => {
   return (
-    <div id="hero" className="relative overflow-hidden pt-8 pb-16 lg:pt-16 lg:pb-24 bg-[#FDF9F6]">
+    <div id="hero" className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-16 lg:pb-24 bg-[#FDF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Headline & Action Buttons */}
           <div className="lg:col-span-7 space-y-6 text-left">

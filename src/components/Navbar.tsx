@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-[#FDF9F6]/95 backdrop-blur-md border-b border-[#F4E5DA]/80 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
           
           {/* Logo Brand with Balanced Authentic Logos */}
           <div 
@@ -221,19 +221,46 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
+      {/* Mobile & Tablet Partner Logo Strip (always visible without opening menu) */}
+      <div className="lg:hidden border-t border-[#F4E5DA]/70 bg-[#FAF2EB]/70 px-4 py-1.5 flex items-center justify-center gap-3">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#9E324F]/85 whitespace-nowrap">
+          In Partnership With
+        </span>
+        <div className="h-3.5 w-[1px] bg-[#D95F7F]/25 shrink-0" />
+        <div className="flex items-center gap-2.5 shrink-0">
+          <img
+            src="/together-sl-logo.png"
+            alt="Together Sri Lanka Logo"
+            className="h-6 w-auto object-contain shrink-0"
+          />
+          <img
+            src="/rotaract-logo.png"
+            alt="Rotaract District 3220 Logo"
+            className="h-4 w-auto object-contain shrink-0"
+          />
+        </div>
+      </div>
+
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#F4E5DA] bg-[#FDF9F6] px-4 pt-2 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
-          <div className="flex flex-col gap-2 pt-2">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                className="text-left px-3 py-2 text-sm font-semibold text-[#3E1028] hover:text-[#D95F7F] hover:bg-white rounded-xl"
-              >
-                {link.label}
-              </button>
-            ))}
+        <div className="md:hidden border-t border-[#F4E5DA] bg-[#FDF9F6] px-4 pt-2 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col gap-1.5 pt-2">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => handleNavClick(link.id)}
+                  className={`text-left px-3.5 py-2.5 text-sm rounded-xl transition-colors ${
+                    isActive
+                      ? 'bg-white text-[#D95F7F] font-bold border border-[#F4E5DA] shadow-sm'
+                      : 'font-semibold text-[#3E1028] hover:text-[#D95F7F] hover:bg-white'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
           </div>
 
           <div className="pt-3 border-t border-[#F4E5DA] flex flex-col gap-2.5">
@@ -284,12 +311,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Partner Logos in Mobile Drawer */}
-            <div className="flex items-center justify-center gap-4 pt-3">
-              <div className="flex items-center justify-center p-2 rounded-2xl bg-white border border-[#F4E5DA] shadow-2xs">
-                <img src="/together-sl-logo.png" alt="Together Sri Lanka" className="h-8 w-auto object-contain" />
+            <div className="flex items-center justify-center gap-3 pt-3">
+              <div
+                className="h-11 w-11 shrink-0 flex items-center justify-center p-1.5 rounded-2xl bg-white border border-[#F4E5DA] shadow-sm"
+                title="Sthree Shakthi"
+              >
+                <img src="/logo.png" alt="Sthree Shakthi" className="h-8 w-8 object-contain" />
               </div>
-              <div className="flex items-center justify-center p-2 rounded-2xl bg-white border border-[#F4E5DA] shadow-2xs">
-                <img src="/rotaract-logo.png" alt="Rotaract District 3220" className="h-6.5 w-auto object-contain" />
+              <div
+                className="h-11 w-11 shrink-0 flex items-center justify-center p-1.5 rounded-2xl bg-white border border-[#F4E5DA] shadow-sm"
+                title="Together Sri Lanka"
+              >
+                <img src="/together-sl-logo.png" alt="Together Sri Lanka" className="h-8 w-8 object-contain" />
+              </div>
+              <div
+                className="h-11 shrink-0 flex items-center justify-center px-3.5 py-2 rounded-2xl bg-white border border-[#F4E5DA] shadow-sm"
+                title="Rotaract District 3220"
+              >
+                <img src="/rotaract-logo.png" alt="Rotaract District 3220" className="h-5 w-auto object-contain" />
               </div>
             </div>
           </div>

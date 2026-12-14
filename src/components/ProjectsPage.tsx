@@ -114,7 +114,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               <article
                 key={phase.id}
                 id={phase.id}
-                className="rounded-[32px] sm:rounded-[40px] bg-white border border-[#F4E5DA] shadow-xl shadow-[#3E1028]/5 overflow-hidden p-6 sm:p-10 lg:p-12"
+                className="rounded-[24px] sm:rounded-[40px] bg-white border border-[#F4E5DA] shadow-xl shadow-[#3E1028]/5 overflow-hidden p-4 sm:p-10 lg:p-12"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   {/* Poster Image Column */}
@@ -229,11 +229,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-4xl mx-auto">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-4xl mx-auto">
             {PARTICIPATING_CLUBS.map((club) => (
               <span
                 key={club.id}
-                className="px-3.5 py-2 rounded-2xl bg-[#FDF9F6] border border-[#F4E5DA] text-xs font-semibold text-[#3E1028] shadow-2xs"
+                className="px-3.5 py-2 rounded-2xl bg-[#FDF9F6] border border-[#F4E5DA] text-xs font-semibold text-[#3E1028] text-center shadow-sm"
               >
                 {club.name}
               </span>
@@ -241,11 +241,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
 
           {/* Bottom Action Buttons */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-md sm:max-w-none mx-auto">
             <button
               type="button"
               onClick={onExplorePublications}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#FAF2EB] border border-[#F4E5DA] text-xs font-bold text-[#3E1028] shadow-xs transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#FAF2EB] border border-[#F4E5DA] text-xs font-bold text-[#3E1028] shadow-sm transition-all cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-[#D95F7F]" />
               <span>Explore Publications</span>
@@ -254,7 +254,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             <button
               type="button"
               onClick={onOpenSubmitModal}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D95F7F] hover:bg-[#BE4465] text-xs font-bold text-white shadow-md shadow-[#D95F7F]/25 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#D95F7F] hover:bg-[#BE4465] text-xs font-bold text-white shadow-md shadow-[#D95F7F]/25 transition-all cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Share Your Story / Blog</span>
